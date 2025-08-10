@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CADETS 2025</title>
+<link rel="icon" type="image/png" href="logo_cad.png">
+<link rel="shortcut icon" type="image/png" href="logo_cad.png">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nata+Sans:wght@100..900&display=swap');
+</style>
+<style>
+  /* Dark Theme Base Styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Nata Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    color: #e0e6ed;
+    position: relative;
+  }
+
+  /* Animated Background Elements */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 20s ease-in-out infinite;
+    z-index: -1;
+    will-change: transform;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(180deg); }
+  }
+
+  /* Main Container */
+  .container {
+    background: rgba(15, 15, 35, 0.95);
+    border-radius: 25px;
+    box-shadow: 
+      0 25px 50px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(100, 255, 218, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    padding: 50px 40px;
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    position: relative;
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+  }
+
+  .container:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+      0 30px 60px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(100, 255, 218, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Typography */
+  h1 {
+    color: #64ffda;
+    margin-bottom: 15px;
+    font-size: 2.8rem;
+    font-weight: 700;
+    text-shadow: 0 0 30px rgba(100, 255, 218, 0.6);
+    background: linear-gradient(135deg, #64ffda 0%, #4ecdc4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: #8892b0;
+    margin-bottom: 40px;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .game-icon {
+    font-size: 4.5rem;
+    margin-bottom: 25px;
+    opacity: 0.8;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Input Styles */
+  .input-group {
+    margin-bottom: 35px;
+    position: relative;
+  }
+
+  label {
+    display: block;
+    color: #8892b0;
+    margin-bottom: 15px;
+    font-weight: 500;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    max-width: 350px;
+    padding: 20px 25px;
+    background: rgba(10, 10, 30, 0.9);
+    border: 2px solid rgba(100, 255, 218, 0.2);
+    border-radius: 15px;
+    color: #e0e6ed;
+    font-family: 'Nata Sans', 'Courier New', monospace;
+    font-size: 24px;
+    font-weight: 600;
+    text-align: center;
+    text-transform: lowercase;
+    letter-spacing: 4px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    margin: 0 auto;
+  }
+
+  input[type="text"]:focus {
+    border-color: #64ffda;
+    box-shadow: 
+      0 0 0 4px rgba(100, 255, 218, 0.1),
+      0 8px 25px rgba(100, 255, 218, 0.15);
+    background: rgba(10, 10, 30, 1);
+    transform: translateY(-2px);
+  }
+
+  input[type="text"]::placeholder {
+    color: #4a5568;
+    transition: color 0.3s ease;
+  }
+
+  input[type="text"]:focus::placeholder {
+    color: #64ffda;
+    opacity: 0.7;
+  }
+
+  /* Button Styles */
+  .btn {
+    background: linear-gradient(135deg, #64ffda 0%, #4ecdc4 100%);
+    color: #0a192f;
+    border: none;
+    padding: 20px 40px;
+    font-family: 'Nata Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 20px 10px;
+    min-width: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn:hover::before {
+    left: 100%;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(100, 255, 218, 0.4);
+  }
+
+  .btn:active {
+    transform: translateY(-1px);
+  }
+
+  /* Messages */
+  .message {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-weight: 500;
+  }
+
+  .error-message {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+  }
+
+  .info-message {
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    color: #93c5fd;
+  }
+
+  /* Navigation */
+  .nav-link {
+    color: #64ffda;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 30px;
+    display: inline-block;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: #4ecdc4;
+    text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 600px) {
+    body {
+      padding: 10px 5px;
+    }
+
+    .container {
+      max-width: 95%;
+      padding: 40px 30px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .game-icon {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+      font-size: 20px;
+      letter-spacing: 3px;
+      padding: 18px 20px;
+    }
+
+    .btn {
+      width: 100%;
+      margin: 15px 0;
+      padding: 18px 30px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .container {
+      padding: 30px 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    input[type="text"] {
+      font-size: 18px;
+      letter-spacing: 2px;
+    }
+  }
+
+  @media (max-height: 600px) {
+    body {
+      padding: 5px;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .game-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      margin-bottom: 30px;
+      font-size: 1rem;
+    }
+
+    .input-group {
+      margin-bottom: 25px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="game-icon">🎮</div>
+  <h1>🎯 Stickman Game</h1>
+  <p class="subtitle">Enter your game code to start playing the ultimate guessing challenge!</p>
+
+  <div class="input-group">
+    <label for="gameCode">Game Code:</label>
+    <input type="text" id="gameCode" placeholder="ENTER CODE" autocomplete="off" maxlength="8">
+  </div>
+
+  <button class="btn" onclick="startGame()">
+    🚀 Start Playing
+  </button>
+
+  <div id="message"></div>
+</div>
+
+<script>
+/**
+ * Game Code Entry JavaScript
+ * Handles code validation and redirects to game
+ */
+
+// Offline game data utilities
+const offlineGameData = {
+  // Preset game codes and their corresponding words
+  games: {
+    'cadets1': {
+      word: 'pure light',
+      word_length: 9, // letters only, no spaces
+      game_id: 'offline_cadets1'
+    },
+    'cadets2': {
+      word: 'amal jyothi',
+      word_length: 10, // letters only, no spaces
+      game_id: 'offline_cadets2'
+    }
+  },
+
+  /**
+   * Get game data by secret code (offline)
+   */
+  async getGame(secretCode) {
+    // Simulate server delay for realism
+    await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 1200));
+
+    const normalizedCode = secretCode.toLowerCase().trim();
+    const gameData = this.games[normalizedCode];
+
+    if (!gameData) {
+      throw new Error('Invalid game code. Please check and try again.');
+    }
+
+    return {
+      success: true,
+      data: gameData,
+      message: 'Game found successfully'
+    };
+  }
+};
+
+// UI Controller
+const codeController = {
+  /**
+   * Show message to user
+   */
+  showMessage(text, type = 'info') {
+    const messageEl = document.getElementById('message');
+    messageEl.textContent = text;
+    messageEl.className = `message ${type}-message`;
+  },
+
+  /**
+   * Clear message
+   */
+  clearMessage() {
+    document.getElementById('message').innerHTML = '';
+  }
+};
+
+/**
+ * Start game functionality
+ */
+async function startGame() {
+  const gameCode = document.getElementById('gameCode').value.trim().toLowerCase();
+
+  // Clear previous messages
+  codeController.clearMessage();
+
+  // Validate input
+  if (!gameCode) {
+    codeController.showMessage('Please enter a game code', 'error');
+    document.getElementById('gameCode').focus();
+    return;
+  }
+
+  if (gameCode.length < 6) {
+    codeController.showMessage('Game code must be at least 6 characters', 'error');
+    document.getElementById('gameCode').focus();
+    return;
+  }
+
+  // Show loading state
+  const startBtn = document.querySelector('.btn');
+  const originalText = startBtn.textContent;
+  startBtn.textContent = '⏳ Checking Code...';
+  startBtn.disabled = true;
+
+  try {
+    // Validate game code via offline system
+    const response = await offlineGameData.getGame(gameCode);
+
+    if (response.success) {
+      codeController.showMessage('Game found! Starting...', 'info');
+
+      // Store game data in sessionStorage for the game page
+      sessionStorage.setItem('currentGame', JSON.stringify({
+        secretCode: gameCode,
+        word: response.data.word,
+        wordLength: response.data.word_length,
+        gameId: response.data.game_id
+      }));
+
+      // Redirect to game page after short delay
+      setTimeout(() => {
+        window.location.href = 'user.html';
+      }, 1000);
+
+    } else {
+      throw new Error(response.message);
+    }
+
+  } catch (error) {
+    console.error('Game validation error:', error);
+    codeController.showMessage(
+      error.message || 'Invalid or expired game code. Please check and try again.',
+      'error'
+    );
+    document.getElementById('gameCode').focus();
+  } finally {
+    // Restore button state
+    startBtn.textContent = originalText;
+    startBtn.disabled = false;
+  }
+}
+
+// Enter key support
+document.getElementById('gameCode').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    startGame();
+  }
+});
+
+// Auto-lowercase input for consistency
+document.getElementById('gameCode').addEventListener('input', (e) => {
+  e.target.value = e.target.value.toLowerCase();
+});
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', () => {
+  // Focus on game code input
+  document.getElementById('gameCode').focus();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CADETS 2025</title>
+<link rel="icon" type="image/png" href="logo_cad.png">
+<link rel="shortcut icon" type="image/png" href="logo_cad.png">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #0f0f23;
+    color: #e0e6ed;
+    padding: 20px;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(30, 30, 50, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(100, 255, 218, 0.2);
+  }
+  h1 {
+    color: #64ffda;
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  .test-section {
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(20, 20, 40, 0.6);
+    border-radius: 10px;
+    border: 1px solid rgba(100, 255, 218, 0.1);
+  }
+  .test-link {
+    display: inline-block;
+    background: linear-gradient(135deg, #64ffda 0%, #4ecdc4 100%);
+    color: #0a192f;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin: 5px;
+    transition: transform 0.2s ease;
+  }
+  .test-link:hover {
+    transform: translateY(-2px);
+  }
+  .instructions {
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    color: #93c5fd;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+  }
+  .code-example {
+    background: rgba(10, 25, 47, 0.8);
+    border: 1px solid #64ffda;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: 'Courier New', monospace;
+    color: #64ffda;
+    margin: 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎮 Offline Stickman Game Test</h1>
+  
+  <div class="instructions">
+    <h3>📋 Testing Instructions</h3>
+    <p>This game now works completely offline! Test the following flow:</p>
+    <ol>
+      <li><strong>Admin Panel:</strong> Select a preset word and generate a code</li>
+      <li><strong>Enter Code:</strong> Use the generated code to start a game</li>
+      <li><strong>Play Game:</strong> Guess letters to complete the word</li>
+    </ol>
+  </div>
+
+  <div class="test-section">
+    <h3>🔧 Admin Panel</h3>
+    <p>View active games with preset words: "PURE LIGHT" and "AMAL JYOTHI"</p>
+    <p>Active codes: <span class="code-example">cadets1</span> and <span class="code-example">cadets2</span></p>
+    <a href="admin.html" class="test-link">🚀 Open Admin Panel</a>
+  </div>
+
+  <div class="test-section">
+    <h3>🎯 Enter Game Code</h3>
+    <p>Test with these active codes:</p>
+    <div class="code-example">cadets1 - for "PURE LIGHT"</div>
+    <div class="code-example">cadets2 - for "AMAL JYOTHI"</div>
+    <a href="index.html" class="test-link">🎮 Enter Code</a>
+  </div>
+
+  <div class="test-section">
+    <h3>🎭 Game Features</h3>
+    <ul>
+      <li>✅ Works completely offline</li>
+      <li>✅ Fake "Connected to Game Server" status</li>
+      <li>✅ Simulated loading delays</li>
+      <li>✅ Two preset words only</li>
+      <li>✅ Spaces automatically visible</li>
+      <li>✅ Stickman drawing with fade animations</li>
+      <li>✅ Dark theme with responsive design</li>
+    </ul>
+  </div>
+
+  <div class="test-section">
+    <h3>🧪 Test Scenarios</h3>
+    <ol>
+      <li><strong>Admin Flow:</strong> View active games with codes "cadets1" and "cadets2"</li>
+      <li><strong>Player Flow:</strong> Enter "cadets1" → Play "PURE LIGHT"</li>
+      <li><strong>Player Flow:</strong> Enter "cadets2" → Play "AMAL JYOTHI"</li>
+      <li><strong>Invalid Code:</strong> Enter "XYZ" → See error message</li>
+      <li><strong>Complete Game:</strong> Guess all letters or lose all body parts</li>
+    </ol>
+  </div>
+
+  <div class="instructions">
+    <h3>✨ Key Changes Made</h3>
+    <ul>
+      <li><strong>Admin:</strong> Shows only active games list, no game creation</li>
+      <li><strong>Enter Code:</strong> Offline validation for cadets1/cadets2 codes only</li>
+      <li><strong>Game:</strong> "Connected to Server" status, offline word lookup</li>
+      <li><strong>No Dependencies:</strong> No PHP, MySQL, or server required</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stickman Game - Admin Panel</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nata+Sans:wght@100..900&display=swap');
+</style>
+<style>
+  /* Dark Theme Base Styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Nata Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+    background-attachment: fixed;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 10px;
+    color: #e0e6ed;
+    position: relative;
+  }
+
+  /* Animated Background Elements */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 20s ease-in-out infinite;
+    z-index: -1;
+    will-change: transform;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(180deg); }
+  }
+
+  /* Main Container */
+  .container {
+    background: rgba(15, 15, 35, 0.95);
+    border-radius: 25px;
+    box-shadow:
+      0 25px 50px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(100, 255, 218, 0.1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    width: 100%;
+    text-align: center;
+    backdrop-filter: blur(20px);
+    position: relative;
+    transform: translateY(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-height: calc(100vh - 30px);
+    overflow: hidden;
+    will-change: transform;
+    max-width: 1200px;
+    padding: 25px;
+  }
+
+  .container:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.7),
+      0 0 0 1px rgba(100, 255, 218, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  /* Typography */
+  h1 {
+    color: #64ffda;
+    margin-bottom: 15px;
+    font-size: 2.8rem;
+    font-weight: 700;
+    text-shadow: 0 0 30px rgba(100, 255, 218, 0.6);
+    background: linear-gradient(135deg, #64ffda 0%, #4ecdc4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: #8892b0;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  .section-title {
+    color: #ccd6f6;
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    font-weight: 600;
+    position: relative;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(135deg, #64ffda 0%, #4ecdc4 100%);
+    border-radius: 1px;
+  }
+
+  /* Input Styles */
+  .input-group {
+    margin-bottom: 30px;
+    position: relative;
+  }
+
+  label {
+    display: block;
+    color: #8892b0;
+    margin-bottom: 12px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 18px 24px;
+    background: rgba(10, 10, 30, 0.9);
+    border: 2px solid rgba(100, 255, 218, 0.2);
+    border-radius: 15px;
+    color: #e0e6ed;
+    font-family: 'Nata Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    outline: none;
+    position: relative;
+  }
+
+  input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #64ffda;
+    box-shadow:
+      0 0 0 4px rgba(100, 255, 218, 0.1),
+      0 8px 25px rgba(100, 255, 218, 0.15);
+    background: rgba(10, 10, 30, 1);
+    transform: translateY(-2px);
+  }
+
+  input[type="text"]::placeholder, input[type="password"]::placeholder {
+    color: #4a5568;
+    transition: color 0.3s ease;
+  }
+
+  input[type="text"]:focus::placeholder, input[type="password"]:focus::placeholder {
+    color: #64ffda;
+    opacity: 0.7;
+  }
+
+  /* Button Styles */
+  .btn {
+    background: linear-gradient(135deg, #64ffda 0%, #4ecdc4 100%);
+    color: #0a192f;
+    border: none;
+    padding: 18px 36px;
+    font-family: 'Nata Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 15px 5px;
+    min-width: 160px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn:hover::before {
+    left: 100%;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(100, 255, 218, 0.4);
+  }
+
+  .btn:active {
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, #8892b0 0%, #64748b 100%);
+    color: white;
+  }
+
+  .btn-secondary:hover {
+    box-shadow: 0 15px 35px rgba(136, 146, 176, 0.4);
+  }
+
+  .btn-logout {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    padding: 12px 24px;
+    font-size: 14px;
+    min-width: 120px;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-logout:hover {
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.4);
+    transform: translateY(-2px);
+  }
+
+  /* Code Display */
+  .code-display {
+    background: rgba(10, 25, 47, 0.8);
+    border: 2px solid #64ffda;
+    border-radius: 15px;
+    padding: 15px;
+    margin: 15px 0;
+    display: none;
+    flex-shrink: 0;
+  }
+
+  .code-display.show {
+    display: block;
+    animation: slideIn 0.5s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .code-label {
+    color: #8892b0;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .secret-code {
+    font-family: 'Courier New', monospace;
+    font-size: 2.5rem;
+    color: #64ffda;
+    font-weight: bold;
+    letter-spacing: 8px;
+    margin: 15px 0;
+    text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+  }
+
+  .copy-success {
+    color: #4ade80;
+    font-size: 0.9rem;
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .copy-success.show {
+    opacity: 1;
+  }
+
+  /* Messages */
+  .message {
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    font-weight: 500;
+  }
+
+  .error-message {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+  }
+
+  .info-message {
+    background: rgba(59, 130, 246, 0.2);
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    color: #93c5fd;
+  }
+
+  /* Navigation */
+  .nav-link {
+    color: #64ffda;
+    text-decoration: none;
+    font-weight: 500;
+    margin-top: 30px;
+    display: inline-block;
+    transition: color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    color: #4ecdc4;
+    text-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+  }
+
+  /* Admin Screen Styles */
+  .admin-screen {
+    display: block;
+  }
+
+  /* Admin Panel Layout */
+  .admin-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+    margin-top: 15px;
+    align-items: start;
+    height: calc(100vh - 180px);
+    overflow: hidden;
+  }
+
+  .create-game-section, .games-list-section {
+    background: rgba(20, 20, 40, 0.6);
+    border-radius: 15px;
+    padding: 18px;
+    border: 1px solid rgba(100, 255, 218, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .games-list-section {
+    min-height: 0;
+  }
+
+  .games-list-section .section-title {
+    flex-shrink: 0;
+    margin-bottom: 15px;
+  }
+
+  #gamesListContainer {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .games-list-section::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .games-list-section::-webkit-scrollbar-track {
+    background: rgba(20, 20, 40, 0.3);
+    border-radius: 4px;
+  }
+
+  .games-list-section::-webkit-scrollbar-thumb {
+    background: rgba(100, 255, 218, 0.3);
+    border-radius: 4px;
+  }
+
+  .games-list-section::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 255, 218, 0.5);
+  }
+
+  .games-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+
+  .games-table th,
+  .games-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+  }
+
+  .games-table th {
+    background: rgba(100, 255, 218, 0.1);
+    color: #64ffda;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .games-table td {
+    color: #e0e6ed;
+    font-size: 0.9rem;
+  }
+
+  .games-table tr:hover {
+    background: rgba(100, 255, 218, 0.05);
+  }
+
+  .code-cell {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: #64ffda;
+  }
+
+  .word-cell {
+    font-weight: 500;
+  }
+
+  .time-cell {
+    color: #8892b0;
+    font-size: 0.8rem;
+  }
+
+  .no-games {
+    text-align: center;
+    color: #8892b0;
+    font-style: italic;
+    padding: 30px;
+  }
+
+  .refresh-btn {
+    background: linear-gradient(135deg, #8892b0 0%, #64748b 100%);
+    color: white;
+    padding: 8px 16px;
+    font-size: 12px;
+    margin-left: 10px;
+    min-width: 80px;
+  }
+
+
+
+  /* Mobile Responsiveness */
+  @media (max-width: 1300px) {
+    .container {
+      max-width: 95%;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .admin-content {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      height: calc(100vh - 160px);
+    }
+
+    .container {
+      max-width: 90%;
+      padding: 20px;
+    }
+
+    .create-game-section, .games-list-section {
+      padding: 15px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 8px 5px;
+    }
+
+    .container {
+      max-width: 95%;
+      padding: 15px 10px;
+      max-height: calc(100vh - 16px);
+    }
+
+    .admin-content {
+      height: calc(100vh - 140px);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .create-game-section, .games-list-section {
+      padding: 12px;
+    }
+
+    h1, .login-title {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .secret-code {
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+    }
+
+    .btn {
+      width: 100%;
+      margin: 6px 0;
+      padding: 14px 20px;
+    }
+
+    .btn-logout {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      padding: 8px 16px;
+      font-size: 11px;
+      min-width: 80px;
+    }
+
+    .security-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .create-game-section, .games-list-section {
+      padding: 15px;
+    }
+
+    .games-table th,
+    .games-table td {
+      padding: 6px 3px;
+      font-size: 0.75rem;
+    }
+
+    .admin-content {
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .games-list-section {
+      max-height: calc(40vh - 60px);
+    }
+  }
+
+  @media (max-width: 400px) {
+    .container {
+      padding: 20px 10px;
+    }
+
+    .create-game-section, .games-list-section {
+      padding: 12px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+    }
+  }
+
+  @media (max-height: 600px) {
+    body {
+      padding: 5px;
+    }
+
+    .container {
+      max-height: calc(100vh - 10px);
+      padding: 20px;
+    }
+
+    .games-list-section {
+      max-height: calc(35vh - 40px);
+    }
+
+    .admin-content {
+      margin-top: 10px;
+      gap: 15px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .container {
+      padding: 30px 20px;
+    }
+
+    h1, .login-title {
+      font-size: 1.8rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Logout Button (Outside Container) -->
+<button id="logoutBtn" class="btn btn-logout" onclick="logout()">
+  🚪 Logout
+</button>
+
+<div class="container">
+  <!-- Admin Panel Screen -->
+  <div id="adminScreen" class="admin-screen">
+    <h1>🎭 Admin Panel</h1>
+    <p class="subtitle">Manage stickman guessing games for players</p>
+
+    <div class="admin-content">
+      <!-- Create New Game Section -->
+      <div class="create-game-section">
+        <div class="section-title">Create New Game</div>
+
+        <div class="input-group">
+          <label for="secretWord">Enter Secret Word/Phrase:</label>
+          <input type="text" id="secretWord" placeholder="Enter word or phrase (e.g., Amal Jyothi)..." autocomplete="off">
+        </div>
+
+        <button class="btn" onclick="generateGame()">
+          🚀 Generate Game Code
+        </button>
+
+        <div id="codeDisplay" class="code-display">
+          <div class="code-label">Share this code with the player:</div>
+          <div class="secret-code" id="generatedCode">------</div>
+          <button class="btn btn-secondary" onclick="copyCode()">
+            📋 Copy Code
+          </button>
+          <div class="copy-success" id="copySuccess">✓ Code copied to clipboard!</div>
+        </div>
+
+        <div id="message"></div>
+      </div>
+
+      <!-- Games List Section -->
+      <div class="games-list-section">
+        <div class="section-title">
+          Active Games
+          <button class="btn refresh-btn" onclick="loadGames()">
+            🔄 Refresh
+          </button>
+        </div>
+
+        <div id="gamesListContainer">
+          <div class="no-games">Loading games...</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;">
+      <a href="enter-code.html" class="nav-link">→ Go to Player Page</a>
+      <span style="color: #8892b0; margin: 0 15px;">|</span>
+      <a href="login.html" class="nav-link">🔐 Login Page</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * Admin Panel JavaScript
+ * Handles authentication checking, secret word storage and code generation
+ */
+
+// Authentication configuration
+const AUTH_CONFIG = {
+  sessionKey: 'stickman_admin_session'
+};
+
+// Authentication utilities
+const authManager = {
+  /**
+   * Check if user is logged in
+   */
+  isLoggedIn() {
+    const session = localStorage.getItem(AUTH_CONFIG.sessionKey);
+    if (!session) return false;
+
+    try {
+      const sessionData = JSON.parse(session);
+      const now = new Date().getTime();
+
+      // Check if session is expired (24 hours)
+      if (now > sessionData.expires) {
+        this.logout();
+        return false;
+      }
+
+      return sessionData.authenticated === true;
+    } catch (error) {
+      return false;
+    }
+  },
+
+  /**
+   * Logout user
+   */
+  logout() {
+    localStorage.removeItem(AUTH_CONFIG.sessionKey);
+  }
+};
+
+// API utilities for backend communication
+const gameAPI = {
+  /**
+   * Base URL for API endpoints
+   */
+  baseURL: window.location.origin + window.location.pathname.replace('admin.html', ''),
+
+  /**
+   * Create a new game via API
+   */
+  async createGame(word) {
+    try {
+      const response = await fetch(this.baseURL + 'create_game.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          word: word
+        })
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to create game');
+      }
+
+      return data;
+    } catch (error) {
+      console.error('API Error:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Test API connection
+   */
+  async testConnection() {
+    try {
+      const response = await fetch(this.baseURL + 'create_game.php', {
+        method: 'OPTIONS'
+      });
+      return response.ok;
+    } catch (error) {
+      return false;
+    }
+  },
+
+  /**
+   * Get all games from database
+   */
+  async getAllGames() {
+    try {
+      const response = await fetch(this.baseURL + 'get_all_games.php', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+        }
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to fetch games');
+      }
+
+      return data;
+    } catch (error) {
+      console.error('API Error:', error);
+      throw error;
+    }
+  }
+};
+
+// UI Controller
+const adminController = {
+
+  /**
+   * Validate secret word/phrase
+   */
+  validateWord(word) {
+    if (!word || word.trim().length < 2) {
+      return 'Word/phrase must be at least 2 characters long';
+    }
+
+    // Allow letters and spaces, but not consecutive spaces or leading/trailing spaces
+    const trimmedWord = word.trim();
+    if (!/^[a-zA-Z]+(\s+[a-zA-Z]+)*$/.test(trimmedWord)) {
+      return 'Word/phrase must contain only letters and single spaces between words';
+    }
+
+    return null;
+  },
+
+  /**
+   * Show message to user
+   */
+  showMessage(text, type = 'info', elementId = 'message') {
+    const messageEl = document.getElementById(elementId);
+    messageEl.textContent = text;
+    messageEl.className = `message ${type}-message`;
+  },
+
+  /**
+   * Clear message
+   */
+  clearMessage(elementId = 'message') {
+    document.getElementById(elementId).innerHTML = '';
+  }
+};
+
+/**
+ * Logout functionality
+ */
+function logout() {
+  authManager.logout();
+
+  // Redirect to login page
+  window.location.href = 'login.html';
+}
+
+/**
+ * Load and display all games
+ */
+async function loadGames() {
+  const container = document.getElementById('gamesListContainer');
+
+  try {
+    // Show loading state
+    container.innerHTML = '<div class="no-games">Loading games...</div>';
+
+    // Fetch games from API
+    const response = await gameAPI.getAllGames();
+
+    if (response.success && response.data && response.data.length > 0) {
+      // Create table
+      let tableHTML = `
+        <table class="games-table">
+          <thead>
+            <tr>
+              <th>Secret Code</th>
+              <th>Word</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      response.data.forEach(game => {
+        const createdDate = new Date(game.created_at);
+        const timeAgo = getTimeAgo(createdDate);
+
+        tableHTML += `
+          <tr>
+            <td class="code-cell">${game.secret_code}</td>
+            <td class="word-cell">${game.word}</td>
+            <td class="time-cell">${timeAgo}</td>
+          </tr>
+        `;
+      });
+
+      tableHTML += `
+          </tbody>
+        </table>
+      `;
+
+      container.innerHTML = tableHTML;
+
+    } else {
+      container.innerHTML = '<div class="no-games">No active games found</div>';
+    }
+
+  } catch (error) {
+    console.error('Error loading games:', error);
+    container.innerHTML = '<div class="no-games">Error loading games. Please try again.</div>';
+  }
+}
+
+/**
+ * Helper function to format time ago
+ */
+function getTimeAgo(date) {
+  const now = new Date();
+  const diffMs = now - date;
+  const diffMins = Math.floor(diffMs / 60000);
+  const diffHours = Math.floor(diffMins / 60);
+  const diffDays = Math.floor(diffHours / 24);
+
+  if (diffMins < 1) return 'Just now';
+  if (diffMins < 60) return `${diffMins}m ago`;
+  if (diffHours < 24) return `${diffHours}h ago`;
+  return `${diffDays}d ago`;
+}
+
+/**
+ * Generate game code from secret word
+ */
+async function generateGame() {
+  const wordInput = document.getElementById('secretWord');
+  const word = wordInput.value.trim().toLowerCase();
+
+  // Validate input
+  const error = adminController.validateWord(word);
+  if (error) {
+    adminController.showMessage(error, 'error');
+    wordInput.focus();
+    return;
+  }
+
+  // Show loading state
+  const generateBtn = document.querySelector('button');
+  const originalText = generateBtn.textContent;
+  generateBtn.textContent = '⏳ Creating Game...';
+  generateBtn.disabled = true;
+
+  try {
+    // Create game via API
+    const response = await gameAPI.createGame(word);
+
+    if (response.success) {
+      // Display code
+      document.getElementById('generatedCode').textContent = response.data.secret_code;
+      document.getElementById('codeDisplay').classList.add('show');
+
+      // Clear input and message
+      wordInput.value = '';
+      adminController.clearMessage();
+
+      adminController.showMessage(
+        `Game created successfully! Code expires in ${response.data.expires_in_hours} hours.`,
+        'info'
+      );
+
+      // Refresh games list
+      loadGames();
+    } else {
+      throw new Error(response.message);
+    }
+
+  } catch (error) {
+    console.error('Game creation error:', error);
+    adminController.showMessage(
+      error.message || 'Error creating game. Please check your connection and try again.',
+      'error'
+    );
+  } finally {
+    // Restore button state
+    generateBtn.textContent = originalText;
+    generateBtn.disabled = false;
+  }
+}
+
+/**
+ * Copy code to clipboard
+ */
+async function copyCode() {
+  const code = document.getElementById('generatedCode').textContent;
+  
+  try {
+    await navigator.clipboard.writeText(code);
+    const successEl = document.getElementById('copySuccess');
+    successEl.classList.add('show');
+    
+    setTimeout(() => {
+      successEl.classList.remove('show');
+    }, 2000);
+    
+  } catch (error) {
+    // Fallback for older browsers
+    const textArea = document.createElement('textarea');
+    textArea.value = code;
+    document.body.appendChild(textArea);
+    textArea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textArea);
+    
+    adminController.showMessage('Code copied to clipboard!', 'info');
+  }
+}
+
+// Enter key support for admin panel
+document.getElementById('secretWord').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') {
+    generateGame();
+  }
+});
+
+// Initialize page
+document.addEventListener('DOMContentLoaded', async () => {
+  // Check authentication status
+  if (!authManager.isLoggedIn()) {
+    // Redirect to login page if not authenticated
+    window.location.href = 'login.html';
+    return;
+  }
+
+  // Load games on page load
+  loadGames();
+
+  // Focus on secret word input
+  document.getElementById('secretWord').focus();
+
+  // Test API connection
+  const isConnected = await gameAPI.testConnection();
+
+  if (!isConnected) {
+    adminController.showMessage(
+      'Warning: Cannot connect to backend server. Make sure XAMPP is running and PHP files are accessible.',
+      'error'
+    );
+  }
+});
+</script>
+
+</body>
+</html>

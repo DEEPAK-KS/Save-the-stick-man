@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stickman Guessing Game</title>
+<style>
+  /* Base Styles */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  /* Game Container */
+  #gameContainer {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    max-width: 1000px;
+    width: 100%;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  /* Two-Column Layout for User Mode */
+  .game-layout {
+    display: flex;
+    gap: 30px;
+    align-items: stretch;
+    min-height: 500px;
+  }
+
+  .left-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    border: 2px solid #e9ecef;
+  }
+
+  .right-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .column-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Typography */
+  h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 2rem;
+  }
+
+  h2 {
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+  }
+
+  .subtitle {
+    color: #777;
+    margin-bottom: 30px;
+    font-size: 1rem;
+  }
+
+  /* Canvas Styles */
+  #stickmanCanvas {
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    display: block;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    height: 400px;
+  }
+
+  .canvas-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+  }
+
+  /* Input Styles */
+  input[type="text"], input[type="password"] {
+    padding: 12px 16px;
+    font-size: 18px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    margin: 10px;
+    transition: border-color 0.3s ease;
+    outline: none;
+  }
+
+  input[type="text"]:focus, input[type="password"]:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  }
+
+  #letterInput {
+    width: 80px;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  #secretWordInput {
+    width: 250px;
+    text-align: center;
+  }
+
+  /* Button Styles */
+  button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+  }
+
+  button:active {
+    transform: translateY(0);
+  }
+
+  button:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .restart-btn {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+    margin-top: 20px;
+  }
+
+  .restart-btn:hover {
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+  }
+
+  /* Word Display */
+  #wordDisplay {
+    font-size: 2.5rem;
+    letter-spacing: 8px;
+    margin: 30px 0;
+    font-weight: bold;
+    color: #333;
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Game Controls Container */
+  .game-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* Game Info */
+  .game-info {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+  }
+
+  .info-label {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+  }
+
+  .info-value {
+    font-size: 1.2rem;
+    color: #333;
+  }
+
+  /* Input Group */
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  /* Messages */
+  #message {
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .win-message {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+  }
+
+  .lose-message {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+  }
+
+  .info-message {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+  }
+
+  /* Screen States */
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Mobile Responsiveness */
+  @media (max-width: 768px) {
+    .game-layout {
+      flex-direction: column;
+      gap: 20px;
+      min-height: auto;
+    }
+
+    .left-column {
+      order: 1;
+      min-height: 300px;
+    }
+
+    .right-column {
+      order: 2;
+    }
+
+    #stickmanCanvas {
+      width: 100%;
+      max-width: 300px;
+      height: 300px;
+    }
+
+    #wordDisplay {
+      font-size: 2rem;
+      letter-spacing: 6px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    body {
+      padding: 10px;
+    }
+
+    #gameContainer {
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+    }
+
+    #wordDisplay {
+      font-size: 1.5rem;
+      letter-spacing: 4px;
+    }
+
+    #stickmanCanvas {
+      max-width: 280px;
+      height: 280px;
+    }
+
+    .game-info {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-item {
+      flex-direction: row;
+      justify-content: space-between;
+    }
+
+    input[type="text"], input[type="password"] {
+      font-size: 16px;
+      width: 100%;
+      max-width: 250px;
+    }
+
+    #letterInput {
+      width: 80px;
+    }
+
+    button {
+      width: 100%;
+      max-width: 200px;
+    }
+
+    .input-row {
+      flex-direction: column;
+      gap: 15px;
+    }
+  }
+
+  @media (max-width: 400px) {
+    #stickmanCanvas {
+      max-width: 250px;
+      height: 250px;
+    }
+
+    #wordDisplay {
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+    }
+
+    .left-column, .right-column {
+      padding: 15px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div id="gameContainer">
+  <h1>🎯 Stickman Guessing Game</h1>
+
+  <!-- Admin Mode Screen -->
+  <div id="adminScreen" class="screen active">
+    <h2>Admin Mode</h2>
+    <p class="subtitle">Set up the secret word for players to guess</p>
+
+    <div>
+      <label for="secretWordInput">Enter Secret Word:</label>
+      <input type="password" id="secretWordInput" placeholder="Enter word here..." autocomplete="off">
+    </div>
+
+    <button onclick="gameController.startUserMode()" id="startGameBtn">
+      🚀 Start User Mode
+    </button>
+
+    <div id="adminMessage" class="info-message" style="display: none;">
+      Word must contain only letters and be at least 2 characters long
+    </div>
+  </div>
+
+  <!-- User Mode Screen -->
+  <div id="userScreen" class="screen">
+    <h2>User Mode</h2>
+    <p class="subtitle">Guess the secret word letter by letter!</p>
+
+    <div class="game-layout">
+      <!-- Left Column: Stickman Canvas -->
+      <div class="left-column">
+        <div class="column-title">🎭 Stickman</div>
+        <div class="canvas-container">
+          <canvas id="stickmanCanvas" width="400" height="400"></canvas>
+        </div>
+      </div>
+
+      <!-- Right Column: Game Controls -->
+      <div class="right-column">
+        <div class="column-title">🎯 Guessing Game</div>
+        <div class="game-controls">
+
+          <div id="wordDisplay"></div>
+
+          <div class="game-info">
+            <div class="info-item">
+              <span class="info-label">Wrong Guesses</span>
+              <span class="info-value" id="wrongCount">0</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Remaining Parts</span>
+              <span class="info-value" id="remainingParts">6</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">Letters Tried</span>
+              <span class="info-value" id="lettersTried">-</span>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="letterInput">Enter a letter:</label>
+            <div class="input-row">
+              <input type="text" id="letterInput" maxlength="1" placeholder="?" autocomplete="off">
+              <button onclick="gameController.makeGuess()" id="guessBtn">
+                ✓ Guess
+              </button>
+            </div>
+          </div>
+
+          <div id="message"></div>
+
+          <button onclick="gameController.restartGame()" class="restart-btn" id="restartBtn" style="display: none;">
+            🔄 Play Again
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/**
+ * Stickman Guessing Game
+ * A modular implementation with Admin Mode and User Mode
+ */
+
+// ===== GAME STATE MANAGEMENT =====
+const GameState = {
+  ADMIN_MODE: 'admin',
+  USER_MODE: 'user',
+  GAME_OVER: 'gameOver'
+};
+
+// ===== GAME DATA =====
+const gameData = {
+  secretWord: "",
+  guessedWord: [],
+  wrongGuesses: 0,
+  currentState: GameState.ADMIN_MODE,
+  triedLetters: new Set(),
+  stickmanParts: ["rightLeg", "leftLeg", "rightArm", "leftArm", "body", "head"],
+  canvas: null,
+  ctx: null,
+  isGameActive: false
+};
+
+// ===== UTILITY FUNCTIONS =====
+const utils = {
+  /**
+   * Validates if a word contains only letters and meets minimum length
+   */
+  isValidWord(word) {
+    return word && word.length >= 2 && /^[a-zA-Z]+$/.test(word);
+  },
+
+  /**
+   * Validates if input is a single letter
+   */
+  isValidLetter(letter) {
+    return letter && letter.length === 1 && /^[a-zA-Z]$/.test(letter);
+  },
+
+  /**
+   * Shows/hides screen elements with animation
+   */
+  switchScreen(hideId, showId) {
+    const hideElement = document.getElementById(hideId);
+    const showElement = document.getElementById(showId);
+
+    if (hideElement) {
+      hideElement.classList.remove('active');
+      hideElement.style.display = 'none';
+    }
+
+    if (showElement) {
+      showElement.style.display = 'block';
+      setTimeout(() => showElement.classList.add('active'), 10);
+    }
+  },
+
+  /**
+   * Updates UI elements with current game data
+   */
+  updateGameInfo() {
+    document.getElementById('wrongCount').textContent = gameData.wrongGuesses;
+    document.getElementById('remainingParts').textContent =
+      gameData.stickmanParts.length - gameData.wrongGuesses;
+    document.getElementById('lettersTried').textContent =
+      gameData.triedLetters.size > 0 ? Array.from(gameData.triedLetters).join(', ') : '-';
+  },
+
+  /**
+   * Shows message with appropriate styling
+   */
+  showMessage(text, type = 'info') {
+    const messageEl = document.getElementById('message');
+    messageEl.textContent = text;
+    messageEl.className = `${type}-message`;
+  },
+
+  /**
+   * Clears input field and focuses it
+   */
+  clearAndFocusInput(inputId) {
+    const input = document.getElementById(inputId);
+    input.value = '';
+    input.focus();
+  }
+};
+
+// ===== STICKMAN DRAWING MODULE =====
+const stickmanDrawer = {
+  /**
+   * Initialize canvas and context
+   */
+  init() {
+    gameData.canvas = document.getElementById('stickmanCanvas');
+    gameData.ctx = gameData.canvas.getContext('2d');
+
+    // Set canvas size based on container
+    this.resizeCanvas();
+
+    // Add resize listener for responsive behavior
+    window.addEventListener('resize', () => this.resizeCanvas());
+  },
+
+  /**
+   * Resize canvas based on container size
+   */
+  resizeCanvas() {
+    const container = gameData.canvas.parentElement;
+    const containerWidth = container.clientWidth;
+    const maxSize = Math.min(containerWidth - 40, 400);
+
+    // Update canvas size while maintaining aspect ratio
+    gameData.canvas.width = maxSize;
+    gameData.canvas.height = maxSize;
+
+    // Redraw if game is active
+    if (gameData.isGameActive) {
+      const removedParts = gameData.stickmanParts.slice(0, gameData.wrongGuesses);
+      this.drawExcluding(removedParts);
+    }
+  },
+
+  /**
+   * Draw complete stickman figure
+   */
+  drawComplete() {
+    const ctx = gameData.ctx;
+    const canvas = gameData.canvas;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#2c3e50";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    const centerX = canvas.width / 2;
+    const scale = canvas.width / 400; // Scale based on canvas size
+
+    // Body
+    ctx.beginPath();
+    ctx.moveTo(centerX, 120 * scale);
+    ctx.lineTo(centerX, 240 * scale);
+    ctx.stroke();
+
+    // Head
+    ctx.beginPath();
+    ctx.arc(centerX, 80 * scale, 35 * scale, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Left arm
+    ctx.beginPath();
+    ctx.moveTo(centerX, 150 * scale);
+    ctx.lineTo(centerX - 50 * scale, 200 * scale);
+    ctx.stroke();
+
+    // Right arm
+    ctx.beginPath();
+    ctx.moveTo(centerX, 150 * scale);
+    ctx.lineTo(centerX + 50 * scale, 200 * scale);
+    ctx.stroke();
+
+    // Left leg
+    ctx.beginPath();
+    ctx.moveTo(centerX, 240 * scale);
+    ctx.lineTo(centerX - 40 * scale, 320 * scale);
+    ctx.stroke();
+
+    // Right leg
+    ctx.beginPath();
+    ctx.moveTo(centerX, 240 * scale);
+    ctx.lineTo(centerX + 40 * scale, 320 * scale);
+    ctx.stroke();
+  },
+
+  /**
+   * Draw stickman excluding specified parts
+   */
+  drawExcluding(excludeParts, alpha = 1) {
+    const ctx = gameData.ctx;
+    const canvas = gameData.canvas;
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.globalAlpha = alpha;
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = "#2c3e50";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+
+    const centerX = canvas.width / 2;
+    const scale = canvas.width / 400;
+
+    // Draw each part if not excluded
+    if (!excludeParts.includes("body")) {
+      ctx.beginPath();
+      ctx.moveTo(centerX, 120 * scale);
+      ctx.lineTo(centerX, 240 * scale);
+      ctx.stroke();
+    }
+
+    if (!excludeParts.includes("head")) {
+      ctx.beginPath();
+      ctx.arc(centerX, 80 * scale, 35 * scale, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    if (!excludeParts.includes("leftArm")) {
+      ctx.beginPath();
+      ctx.moveTo(centerX, 150 * scale);
+      ctx.lineTo(centerX - 50 * scale, 200 * scale);
+      ctx.stroke();
+    }
+
+    if (!excludeParts.includes("rightArm")) {
+      ctx.beginPath();
+      ctx.moveTo(centerX, 150 * scale);
+      ctx.lineTo(centerX + 50 * scale, 200 * scale);
+      ctx.stroke();
+    }
+
+    if (!excludeParts.includes("leftLeg")) {
+      ctx.beginPath();
+      ctx.moveTo(centerX, 240 * scale);
+      ctx.lineTo(centerX - 40 * scale, 320 * scale);
+      ctx.stroke();
+    }
+
+    if (!excludeParts.includes("rightLeg")) {
+      ctx.beginPath();
+      ctx.moveTo(centerX, 240 * scale);
+      ctx.lineTo(centerX + 40 * scale, 320 * scale);
+      ctx.stroke();
+    }
+
+    ctx.globalAlpha = 1;
+  },
+
+  /**
+   * Animate removal of a body part with fade effect
+   */
+  animateRemoval(partToRemove) {
+    const removedParts = gameData.stickmanParts.slice(0, gameData.wrongGuesses);
+    let alpha = 1;
+
+    const fadeInterval = setInterval(() => {
+      this.drawExcluding(removedParts, alpha);
+      alpha -= 0.1;
+
+      if (alpha <= 0) {
+        clearInterval(fadeInterval);
+        this.drawExcluding(removedParts.concat(partToRemove));
+      }
+    }, 50);
+  }
+};
+
+// ===== MAIN GAME CONTROLLER =====
+const gameController = {
+  /**
+   * Initialize the game
+   */
+  init() {
+    this.setupEventListeners();
+    stickmanDrawer.init();
+  },
+
+  /**
+   * Set up event listeners for keyboard interactions
+   */
+  setupEventListeners() {
+    // Enter key support for secret word input
+    document.getElementById('secretWordInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        this.startUserMode();
+      }
+    });
+
+    // Enter key support for letter guessing
+    document.getElementById('letterInput').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        this.makeGuess();
+      }
+    });
+
+    // Auto-uppercase letter input
+    document.getElementById('letterInput').addEventListener('input', (e) => {
+      e.target.value = e.target.value.toUpperCase();
+    });
+  },
+
+  /**
+   * Transition from Admin Mode to User Mode
+   */
+  startUserMode() {
+    const secretWordInput = document.getElementById('secretWordInput');
+    const word = secretWordInput.value.trim().toLowerCase();
+
+    // Validate the secret word
+    if (!utils.isValidWord(word)) {
+      const adminMessage = document.getElementById('adminMessage');
+      adminMessage.style.display = 'block';
+      secretWordInput.focus();
+      return;
+    }
+
+    // Initialize game data
+    gameData.secretWord = word;
+    gameData.guessedWord = Array(word.length).fill('_');
+    gameData.wrongGuesses = 0;
+    gameData.triedLetters.clear();
+    gameData.currentState = GameState.USER_MODE;
+    gameData.isGameActive = true;
+
+    // Switch to user mode screen
+    utils.switchScreen('adminScreen', 'userScreen');
+
+    // Initialize user mode display
+    this.updateWordDisplay();
+    utils.updateGameInfo();
+    stickmanDrawer.drawComplete();
+    utils.showMessage('Good luck! Start guessing letters.', 'info');
+
+    // Focus on letter input
+    document.getElementById('letterInput').focus();
+  },
+
+  /**
+   * Process a letter guess
+   */
+  makeGuess() {
+    if (!gameData.isGameActive) return;
+
+    const letterInput = document.getElementById('letterInput');
+    const letter = letterInput.value.toLowerCase();
+
+    // Validate input
+    if (!utils.isValidLetter(letter)) {
+      utils.showMessage('Please enter a valid letter (A-Z)', 'info');
+      utils.clearAndFocusInput('letterInput');
+      return;
+    }
+
+    // Check if letter already tried
+    if (gameData.triedLetters.has(letter)) {
+      utils.showMessage(`You already tried "${letter.toUpperCase()}"`, 'info');
+      utils.clearAndFocusInput('letterInput');
+      return;
+    }
+
+    // Add letter to tried letters
+    gameData.triedLetters.add(letter);
+
+    // Check if letter is in the word
+    let found = false;
+    for (let i = 0; i < gameData.secretWord.length; i++) {
+      if (gameData.secretWord[i] === letter && gameData.guessedWord[i] === '_') {
+        gameData.guessedWord[i] = letter;
+        found = true;
+      }
+    }
+
+    // Update display
+    this.updateWordDisplay();
+    utils.updateGameInfo();
+
+    if (found) {
+      // Correct guess
+      utils.showMessage(`Great! "${letter.toUpperCase()}" is in the word.`, 'info');
+
+      // Check for win condition
+      if (!gameData.guessedWord.includes('_')) {
+        this.endGame(true);
+        return;
+      }
+    } else {
+      // Wrong guess
+      gameData.wrongGuesses++;
+      utils.showMessage(`Sorry, "${letter.toUpperCase()}" is not in the word.`, 'info');
+
+      // Animate part removal
+      const partToRemove = gameData.stickmanParts[gameData.wrongGuesses - 1];
+      stickmanDrawer.animateRemoval(partToRemove);
+
+      // Check for lose condition
+      if (gameData.wrongGuesses >= gameData.stickmanParts.length) {
+        setTimeout(() => this.endGame(false), 600); // Delay to show final animation
+        return;
+      }
+    }
+
+    utils.clearAndFocusInput('letterInput');
+  },
+
+  /**
+   * Update the word display with guessed letters
+   */
+  updateWordDisplay() {
+    const wordDisplay = document.getElementById('wordDisplay');
+    wordDisplay.textContent = gameData.guessedWord.join(' ');
+  },
+
+  /**
+   * End the game with win/lose state
+   */
+  endGame(isWin) {
+    gameData.isGameActive = false;
+    gameData.currentState = GameState.GAME_OVER;
+
+    // Disable input
+    document.getElementById('letterInput').disabled = true;
+    document.getElementById('guessBtn').disabled = true;
+
+    // Show appropriate message
+    if (isWin) {
+      utils.showMessage(`🎉 Congratulations! You guessed "${gameData.secretWord.toUpperCase()}"!`, 'win');
+    } else {
+      utils.showMessage(`💀 Game Over! The word was "${gameData.secretWord.toUpperCase()}"`, 'lose');
+    }
+
+    // Show restart button
+    document.getElementById('restartBtn').style.display = 'inline-block';
+  },
+
+  /**
+   * Restart the game and return to Admin Mode
+   */
+  restartGame() {
+    // Reset all game data
+    gameData.secretWord = "";
+    gameData.guessedWord = [];
+    gameData.wrongGuesses = 0;
+    gameData.triedLetters.clear();
+    gameData.currentState = GameState.ADMIN_MODE;
+    gameData.isGameActive = false;
+
+    // Reset UI elements
+    document.getElementById('secretWordInput').value = '';
+    document.getElementById('letterInput').value = '';
+    document.getElementById('letterInput').disabled = false;
+    document.getElementById('guessBtn').disabled = false;
+    document.getElementById('restartBtn').style.display = 'none';
+    document.getElementById('adminMessage').style.display = 'none';
+    document.getElementById('message').textContent = '';
+    document.getElementById('message').className = '';
+
+    // Switch back to admin screen
+    utils.switchScreen('userScreen', 'adminScreen');
+
+    // Focus on secret word input
+    document.getElementById('secretWordInput').focus();
+  }
+};
+
+// ===== INITIALIZE GAME ON PAGE LOAD =====
+document.addEventListener('DOMContentLoaded', () => {
+  gameController.init();
+});
+
+</script>
+
+</body>
+</html>
